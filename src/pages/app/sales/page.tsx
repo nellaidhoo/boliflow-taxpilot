@@ -6,7 +6,7 @@ import { MoreHorizontal, Pencil, Plus, ReceiptText, Trash2 } from "lucide-react"
 import type { Sale } from "@/lib/api.ts";
 import { ApiError } from "@/lib/api.ts";
 import { useApi } from "@/hooks/use-api.ts";
-import { saleTotals } from "@/convex/lib/saleChecks.ts";
+import { saleTotals } from "@/lib/tax.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Badge } from "@/components/ui/badge.tsx";

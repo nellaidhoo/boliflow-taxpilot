@@ -1,12 +1,12 @@
-import type { Doc } from "@/convex/_generated/dataModel.d.ts";
+import type { Business } from "@/lib/api.ts";
 
 // Display-only labels. Rates themselves live in the backend tax rules.
-export const SECTOR_LABELS: Record<Doc<"businesses">["sector"], string> = {
+export const SECTOR_LABELS: Record<Business["sector"], string> = {
   general: "General sector (8% GST)",
   tourism: "Tourism sector (17% TGST)",
 };
 
-export const FILING_PERIOD_LABELS: Record<Doc<"businesses">["filingPeriod"], string> = {
+export const FILING_PERIOD_LABELS: Record<Business["filingPeriod"], string> = {
   monthly: "Monthly",
   quarterly: "Quarterly",
 };
@@ -17,7 +17,7 @@ export type TaxPeriod = { label: string; start: Date; end: Date; due: Date };
  * Filing period `offset` periods before the current one (0 = current, 1 = previous, ...).
  */
 export function getPeriod(
-  filingPeriod: Doc<"businesses">["filingPeriod"],
+  filingPeriod: Business["filingPeriod"],
   offset: number,
   now: Date = new Date(),
 ): TaxPeriod {
@@ -28,7 +28,7 @@ export function getPeriod(
 
 /** Current filing period based on the business's filing frequency. */
 export function getCurrentPeriod(
-  filingPeriod: Doc<"businesses">["filingPeriod"],
+  filingPeriod: Business["filingPeriod"],
   now: Date = new Date(),
 ): TaxPeriod {
   const year = now.getFullYear();

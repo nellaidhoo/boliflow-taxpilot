@@ -6,7 +6,7 @@ import { FileUp, UploadCloud } from "lucide-react";
 import { useApi } from "@/hooks/use-api.ts";
 import { useBusiness } from "@/pages/app/_lib/use-business.ts";
 import { ApiError } from "@/lib/api.ts";
-import { MAX_INVOICE_BYTES } from "@/convex/lib/taxRules.ts";
+import { MAX_INVOICE_BYTES } from "@/lib/tax.ts";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { cn } from "@/lib/utils.ts";
 

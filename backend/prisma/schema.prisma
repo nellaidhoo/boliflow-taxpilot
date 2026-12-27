@@ -41,7 +41,7 @@ enum TaxPeriodStatus {
 
 model User {
   id          String               @id @default(uuid()) @db.Uuid
-  name        String               @map("displayName")
+  name        String
   email       String               @unique
   emailVerified Boolean            @default(false)
   image       String?
