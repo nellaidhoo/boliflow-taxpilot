@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, FileText, Plus, Trash2 } from "lucide-react";
@@ -30,8 +30,6 @@ export default function PurchaseReviewPage() {
   const { id = "" } = useParams();
   const business = useBusiness();
   const { request } = useApi();
-  const queryClient = useQueryClient();
-  const [draft, setDraft] = useState<PurchaseInvoice | null>(null);
   const key = ["purchase", business.id, id];
   const invoice = useQuery({
     queryKey: key,
@@ -39,40 +37,10 @@ export default function PurchaseReviewPage() {
     enabled: Boolean(id),
   });
 
-  useEffect(() => {
-    if (invoice.data) setDraft(invoice.data);
-  }, [invoice.data]);
-
-  const save = useMutation({
-    mutationFn: (approve: boolean) => {
-      if (!draft) throw new Error("Invoice is not loaded");
-      return request(`/v1/businesses/${business.id}/purchases/${id}`, {
-        method: "PATCH",
-        body: {
-          supplierName: draft.supplierName ?? "",
-          supplierTin: draft.supplierTin ?? "",
-          invoiceNumber: draft.invoiceNumber,
-          invoiceDate: draft.invoiceDate,
-          taxLines: draft.taxLines,
-          approve,
-        },
-      });
-    },
-    onSuccess: async (_data, approve) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: key }),
-        queryClient.invalidateQueries({ queryKey: ["purchases", business.id] }),
-        queryClient.invalidateQueries({ queryKey: ["returns"] }),
-      ]);
-      toast.success(approve ? "Invoice approved" : "Review saved");
-    },
-    onError: (error) => toast.error(error instanceof ApiError ? error.message : "Could not save this invoice"),
-  });
-
   if (invoice.isPending) {
     return <div className="mx-auto max-w-5xl space-y-4 p-4 md:p-8"><Skeleton className="h-10 w-72" /><Skeleton className="h-96 w-full rounded-2xl" /></div>;
   }
-  if (invoice.isError || !draft) {
+  if (invoice.isError || !invoice.data) {
     return (
       <div className="mx-auto max-w-4xl space-y-4 p-4 md:p-8">
         <Link to="/app/purchases" className="inline-flex items-center gap-2 text-sm text-muted-foreground"><ArrowLeft className="size-4" /> Purchases</Link>
@@ -82,6 +50,56 @@ export default function PurchaseReviewPage() {
       </div>
     );
   }
+
+  return (
+    <PurchaseReviewForm
+      key={`${invoice.data.id}:${invoice.dataUpdatedAt}`}
+      businessId={business.id}
+      id={id}
+      queryKey={key}
+      initial={invoice.data}
+    />
+  );
+}
+
+function PurchaseReviewForm({
+  businessId,
+  id,
+  queryKey,
+  initial,
+}: {
+  businessId: string;
+  id: string;
+  queryKey: string[];
+  initial: PurchaseInvoice;
+}) {
+  const { request } = useApi();
+  const queryClient = useQueryClient();
+  const [draft, setDraft] = useState<PurchaseInvoice>(initial);
+
+  const save = useMutation({
+    mutationFn: (approve: boolean) =>
+      request(`/v1/businesses/${businessId}/purchases/${id}`, {
+        method: "PATCH",
+        body: {
+          supplierName: draft.supplierName ?? "",
+          supplierTin: draft.supplierTin ?? "",
+          invoiceNumber: draft.invoiceNumber,
+          invoiceDate: draft.invoiceDate,
+          taxLines: draft.taxLines,
+          approve,
+        },
+      }),
+    onSuccess: async (_data, approve) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey }),
+        queryClient.invalidateQueries({ queryKey: ["purchases", businessId] }),
+        queryClient.invalidateQueries({ queryKey: ["returns"] }),
+      ]);
+      toast.success(approve ? "Invoice approved" : "Review saved");
+    },
+    onError: (error) => toast.error(error instanceof ApiError ? error.message : "Could not save this invoice"),
+  });
 
   const update = <K extends keyof PurchaseInvoice>(key: K, value: PurchaseInvoice[K]) =>
     setDraft((current) => current ? { ...current, [key]: value } : current);

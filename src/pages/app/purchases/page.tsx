@@ -6,7 +6,7 @@ import { ChevronRight, FileImage, FileText, Inbox } from "lucide-react";
 import type { PurchaseInvoice, PurchaseStatus } from "@/lib/api.ts";
 import { useApi } from "@/hooks/use-api.ts";
 import { useBusiness } from "../_lib/use-business.ts";
-import { sumTaxLines } from "@/convex/lib/invoiceChecks.ts";
+import { sumTaxLines } from "@/lib/tax.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";

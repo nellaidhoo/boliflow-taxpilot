@@ -1,6 +1,6 @@
 import type { Worksheet } from "exceljs";
-import type { ReturnData } from "@/convex/lib/returnBuilder.ts";
-import { GST_RATES, MIRA_INPUT_RATE_COLUMNS } from "@/convex/lib/taxRules.ts";
+import type { ReturnData } from "@/lib/tax.ts";
+import { GST_RATES, MIRA_INPUT_RATE_COLUMNS } from "@/lib/tax.ts";
 
 type ExportInput = ReturnData & {
   business: { name: string; tin: string };

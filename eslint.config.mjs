@@ -9,7 +9,7 @@ import tseslint from "typescript-eslint";
 import { defineConfig } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["dist", "**/_generated/*"]),
+  globalIgnores(["**/dist", "**/_generated/*", "**/generated/*"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [

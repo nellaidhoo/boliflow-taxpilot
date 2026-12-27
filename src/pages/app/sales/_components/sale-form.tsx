@@ -7,8 +7,7 @@ import { AlertTriangle, CheckCircle2, CircleAlert, Plus, Trash2 } from "lucide-r
 import type { Sale } from "@/lib/api.ts";
 import { ApiError } from "@/lib/api.ts";
 import { useApi } from "@/hooks/use-api.ts";
-import { GST_RATES, GST_RATE_LABELS, roundMvr } from "@/convex/lib/taxRules.ts";
-import { getSaleIssues, saleTotals } from "@/convex/lib/saleChecks.ts";
+import { GST_RATES, GST_RATE_LABELS, getSaleIssues, roundMvr, saleTotals } from "@/lib/tax.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Textarea } from "@/components/ui/textarea.tsx";
