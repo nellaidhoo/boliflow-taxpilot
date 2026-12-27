@@ -1,0 +1,13 @@
+{
+  "install": "node scripts/ensure-web-dev-env.mjs && node backend/scripts/ensure-dev-env.mjs && pnpm install --frozen-lockfile && pnpm db:generate && if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then docker compose up -d postgres --wait && pnpm db:deploy; else echo \"Docker unavailable; skipping PostgreSQL startup and migrations.\"; fi",
+  "terminals": [
+    {
+      "name": "API Server",
+      "command": "pnpm dev:api"
+    },
+    {
+      "name": "Web Client",
+      "command": "pnpm dev"
+    }
+  ]
+}
